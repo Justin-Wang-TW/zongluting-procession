@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>總祿境遶境隨行</title>
+<meta name="claude:search" content="台南下土地總祿境廟恭送廣信府張府天師遶境的隨行應用程式。以 OpenStreetMap 圖資畫出完整行進路線，在地圖上標示每一間停留宮廟，可逐站播放怎麼走；另列神輿隊伍次序與注意事項。朱紅與寶藍廟宇配色，又稱遶境路關地圖、廟會路線圖。">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a0b);--ink:light-dark(#231312,#fbeeea);--mut:light-dark(#6d5552,#c9aaa5);--red:#b0141c;--redt:light-dark(#b0141c,#ff8f86);--blue:light-dark(#1740a8,#3b66d8);--bluet:light-dark(#1740a8,#a9c0ff);--soft:light-dark(#fdeeec,#32100f);--line:light-dark(#ecd3cf,#54231f);--gold:#ffd25e;--jade:light-dark(#0d7a5a,#1c936e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,.k{font-family:"LXGW WenKai TC","BiauKai","DFKai-SB",serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:28px}p{margin:0}.m{color:var(--mut);font-size:14px}
+main>section,.in{max-width:860px;margin:auto;padding:24px 16px}[hidden]{display:none!important}
+button,.a{font-family:inherit;font-size:16px;font-weight:500;line-height:1.3;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.r{background:var(--red);border-color:var(--red);color:#fff}.g{background:var(--jade);border-color:var(--jade);color:#fff}
+.now{background:var(--blue);color:#fff;border-radius:12px;padding:20px;margin:18px 0}.now .k{font-size:clamp(28px,7vw,40px);margin:4px 0 8px}.now p{color:#e6ecff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1 1 84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;overflow:hidden}
+header .in{padding:22px 16px 0;text-align:center}
+header h1{font-size:clamp(30px,7.4vw,48px);color:var(--gold)}header p{margin-top:8px;color:#ffe9e4}
+body:not([data-v=order]) header svg,body:not([data-v=order]) header br{display:none}body:not([data-v=order]) header .in{padding:12px 16px}body:not([data-v=order]) header h1{font-size:26px}body:not([data-v=order]) header p{margin-top:2px;font-size:14px}body:not([data-v=order]) #cd{display:none}
+header svg{display:block;width:100%;height:auto;max-height:230px;margin-top:6px}
+</style>
+<header><div class="in"><h1>恭送天師回鑾遶境</h1><p>台南下土地總祿境廟，<br>2026年12月26日（六）農曆冬月十八，06:40 三炮啟行</p><p id="cd"></p>
+<svg viewBox="0 0 860 220" role="img" aria-label="旗幟與神轎隊伍的插圖">
+<defs><g id="f"><path d="M0 0v150" stroke="#5a0a0e" stroke-width="5"/><path d="M2 4h44l-10 22 10 22-10 22 10 22H2z" fill="#1740a8"/><path d="M2 4h9v88H2z" fill="#ffd25e"/><circle cx="25" cy="48" r="9" fill="#ffd25e"/></g>
+<g id="p"><path d="M-22 128h344" stroke="#5a0a0e" stroke-width="9" stroke-linecap="round"/><path d="M60 66h180v84H60z" fill="#d9372f"/><path d="M200 66h40v84h-40z" fill="#8d0f16"/><path d="M112 78h76v72h-76z" fill="#4b080c"/><path d="M134 150v-34q16-26 32 0v34z" fill="#ffd25e"/><circle cx="150" cy="98" r="10" fill="#ffe9c0"/><path d="M22 70q36-6 52-38h152q16 32 52 38l-10 10H32z" fill="#1740a8"/><path d="M22 70q36-6 52-38h20q-12 34-52 48H32z" fill="#4c78e8"/><path d="M80 32q26-4 34-20h72q8 16 34 20z" fill="#ffd25e"/><circle cx="150" cy="8" r="7" fill="#fff"/><path d="M40 80v26M54 80v18M246 80v18M260 80v26" stroke="#ffd25e" stroke-width="5"/><path d="M52 150h196v12H52z" fill="#ffd25e"/></g></defs>
+<path d="M0 158q110-60 220-22t220-18 220 14 200-20v108H0z" fill="#8d0f16"/><use href="#f" x="40" y="50"/><use href="#f" x="118" y="38"/><use href="#f" x="196" y="50"/><use href="#p" x="280" y="34"/><use href="#f" x="622" y="50"/><use href="#f" x="700" y="38"/><use href="#f" x="778" y="50"/><path d="M0 196h860v24H0z" fill="#5a0a0e"/></svg></div></header>
+<main>
+<style>
+#L{list-style:none;margin:0;padding:0}#L li{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}
+#L .n{background:var(--red);color:var(--gold);text-align:center;border-radius:6px;padding:8px 2px;font-size:18px}#L b{font-size:19px;line-height:1.3;display:block}
+#L li.x{opacity:.62}#L li.x .n{background:#75605d;color:#fff}#L li.c{background:var(--soft);opacity:1}#L li.c .n{background:var(--blue);color:#fff}
+.lk{border:0;background:none;padding:0;min-height:32px;color:var(--bluet);font-size:14px;text-decoration:underline;text-align:left}
+</style>
+<section id="v-order" hidden><h2>隊伍次序</h2><p class="m">恭送天師回鑾神輿順序，由前到後共17個序位。看到哪一隊就按「通過」。</p>
+<div class="now" aria-live="polite"><p id="oh"></p><div class="k" id="on"></div><p id="os"></p><div class="row"><button id="ob">上一隊</button><button id="of">下一隊</button><button id="oz">重設</button></div></div>
+<ol id="L"></ol><p class="m" style="margin-top:14px">番號依原路關表：第三番之後為第五番，第十三番之後為第十五番，表上沒有第四、第十四番。</p></section>
+<style>
+main>#v-map{max-width:1240px;padding-top:14px}
+#mg{display:grid;gap:14px}#map{height:50vh;min-height:320px;border-radius:12px;border:1px solid var(--line);background:var(--land);z-index:0;font-family:inherit}
+:root{--land:light-dark(#f6f1ea,#261715);--rd:light-dark(#fff,#4a302c);--rc:light-dark(#d9cdbf,#1a0d0c);--big:light-dark(#ffe9a8,#6b4a25);--r1:light-dark(#d0141e,#ff6b62);--r2:light-dark(#1740a8,#86a6ff);--r3:light-dark(#0d7a5a,#4fd0a4)}
+#map path.c{stroke:var(--rc)}#map path.f{stroke:var(--rd)}#map path.b{stroke:var(--big)}#map path.w{stroke:var(--bg)}#map path.r1{stroke:var(--r1)}#map path.r2{stroke:var(--r2)}#map path.r3{stroke:var(--r3)}#map path.h{stroke:#ffb300}
+.st{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 13px/1 "Noto Sans TC",sans-serif;border:2px solid #fff;box-shadow:0 1px 4px #0007;background:var(--s)}
+.st.s1{--s:#b0141c}.st.s2{--s:#1740a8}.st.s3{--s:#0d7a5a}.st.d{border-width:3px;width:30px;height:30px;border-color:var(--gold)}.st.x{border-style:dashed}.st.on{outline:4px solid #ffb300;transform:scale(1.2)}
+.ar{width:0;height:0;border:5px solid transparent;border-bottom:9px solid #fff;border-top:0;filter:drop-shadow(0 0 1px #000)}
+.nm{white-space:nowrap;font-size:13px;color:light-dark(#5b4a3e,#e2cdbf);text-shadow:0 0 3px var(--land),0 0 3px var(--land),0 0 3px var(--land);transform:translate(-50%,-50%);width:max-content}
+.leaflet-tooltip{font:500 14px/1.3 "Noto Sans TC",sans-serif}.leaflet-control-attribution{font-size:13px!important}.leaflet-touch .leaflet-bar a{width:44px;height:44px;line-height:44px}
+.me{width:20px;height:20px;border-radius:50%;background:#ffb300;border:4px solid #5a0a0e;box-shadow:0 0 0 3px #fff}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:0 0 10px}.lg i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#sg{margin:10px 0 0;padding-left:22px;color:#e6ecff}#side .now{margin:0}
+@media(min-width:900px){#mg{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}#map{height:min(76vh,760px)}}
+#q{width:100%;font-size:16px;font-family:inherit;min-height:48px;border:1px solid var(--mut);border-radius:8px;padding:8px 14px;background:var(--bg);color:var(--ink);margin:6px 0 0}
+#F{margin:10px 0 16px}#F button{flex:0 1 auto}#F [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+#R{list-style:none;margin:0;padding:0}#R li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line)}
+#R li.c{background:var(--soft)}#R .T b{font-size:18px}#R .ck{padding:0;color:var(--line)}#R .ck[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff}.sec{padding:22px 0 6px!important;display:block!important;font-weight:700;color:var(--redt)}#R .st{display:inline-grid;margin-right:8px;box-shadow:none;width:26px;height:26px;border-width:0}
+</style>
+<section id="v-map"><h2>路線地圖</h2><p class="m" id="pg" style="margin:4px 0 10px"></p>
+<div class="lg"><span><i style="background:var(--r1)"></i>路關第一列</span><span><i style="background:var(--r2)"></i>第二列</span><span><i style="background:var(--r3)"></i>第三列</span><span>金框 ◎，虛線框為約略位置</span></div>
+<div id="mg"><div id="map" role="application" aria-label="遶境路線地圖"><p style="padding:20px">地圖載入中</p></div>
+<div id="side"><div class="now"><p id="ch"></p><div class="k" id="cn"></div><p id="cq"></p><ol id="sg"></ol><div class="row"><button id="rb">上一站</button><button id="rf">下一站</button><button id="pl" style="background:var(--gold);color:#3a0508;border-color:var(--gold)">播放路線</button><button id="al">看全程</button><button class="g" id="rd">已到達</button></div></div></div></div>
+<h2 style="margin-top:28px">完整路關</h2><p class="m" style="margin-top:6px">點站名會在地圖上標出位置，打勾會記錄到達時間。◎ 與 ○ 依原表標示。</p>
+<label for="q" style="display:block;margin-top:14px">搜尋站名或路名</label><input id="q" type="search" placeholder="例如：天后宮、成功路" autocomplete="off">
+<div class="row" id="F"></div><ol id="R"></ol>
+<div class="row" style="margin-top:20px"><button id="rz">清除所有到達紀錄</button></div></section>
+<style>#v-notes dl{margin:16px 0 0}#v-notes dt{font-weight:700;font-size:19px;color:var(--redt);margin-top:18px}#v-notes dd{margin:4px 0 0;max-width:36em}</style>
+<section id="v-notes" hidden><h2>注意事項</h2><dl>
+<dt>用餐時間</dt><dd>中午12時、下午5時半，依行走進度就地用餐。</dd>
+<dt>隊伍紀律</dt><dd>遵守政府法令，共創優質廟會。</dd><dt>環境整潔</dt><dd>保持市容整潔，請勿亂丟垃圾。</dd>
+<dt>地圖準確度</dt><dd>路線依原表轉彎順序，沿 OpenStreetMap 道路推算，不是廟方公布的軌跡。聖海宮、文和宮、神佛壇、南廠保玉宮與四處行臺查不到確切門牌，以虛線框標在所屬路段的約略位置。交通管制與路線變動請以現場指揮為準。</dd>
+<dt>紀錄保存</dt><dd>通過與到達紀錄只存在這台裝置的瀏覽器，不會同步給其他人。原表只公布啟行時間，沒有各站預定時間。</dd></dl></section>
+</main>
+<style>nav{position:fixed;inset:auto 0 0;background:var(--red);display:flex;justify-content:center;padding:8px 8px 10px;gap:6px;z-index:5}nav a{flex:1 1 0;max-width:220px;min-height:50px;display:grid;place-items:center;color:#fff;text-decoration:none;border-radius:8px;font-weight:500}nav a[aria-current]{background:#fff;color:#b0141c;font-weight:700}nav a:focus-visible{outline-color:var(--gold)}</style>
+<nav aria-label="主選單"><a href="#map">路線地圖</a><a href="#order">隊伍次序</a><a href="#notes">注意事項</a></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+// 序位|隊伍|對應路關站名
+const O=`開路鼓|廣信府張府天師神輿|
+第一番|祀典大天后宮|祀典大天后宮
+第二番|臺南尊王堂|尊王堂行臺
+第三番|玉泉文衡殿|玉泉文衡殿行臺
+第五番|開基萬福庵|開基萬福庵
+第六番|南廠武英殿|南廠武英殿
+第七番|全台首祀開隆宮|七娘境開隆宮
+第八番|全台首邑縣城隍廟|首邑縣城隍廟
+第九番|大銃街糖安宮|大銃街糖安宮
+第十番|白龍庵五靈堂|白龍庵五靈堂
+第十一番|臺南聖海宮|聖海宮
+第十二番|開臺聖地三老爺宮|三老爺宮
+第十三番|五公寺濟世宮|五公寺濟世宮行臺
+第十五番|小北太帥宮|小北太帥宮行臺
+第十六番|鎮轅境頂土地公廟|鎮轅境頂土地公廟
+第十七番|主普開基玉皇宮|開基玉皇宮
+本廟|福德正神神輿|本廟`.split('\n').map(l=>l.split('|'));
+// ◎/○ 宮廟、- 路段、* 儀式；# 為原表第幾列
+const S=`#1
+◎本廟
+-右轉成功路直行
+○草寮後菱洲宮
+-成功路接文賢路
+-左轉文和街
+◎聖海宮
+○文和宮
+-出西和路287巷
+-左轉西和路
+-右轉成功路
+-右轉金華路四段
+-右轉忠孝街93巷
+○四聯境金安宮
+○四聯境集福宮
+-出信義街
+-右轉金華路四段
+-左轉民族路三段
+-右轉民族路三段151巷
+○神佛壇
+○藥王廟
+-出神農街
+-右轉康樂街
+○南勢街西羅殿
+○南廠保玉宮
+-康樂街直行
+-右轉金華新路
+-直行過金華橋
+-右轉星鑽街
+◎小北太帥宮行臺
+-左轉大涼路
+-左轉府前一街
+-左轉府前路二段
+○烏橋新南宮
+-右轉南華街直行
+-左轉武英街
+◎南廠武英殿
+-出大智街
+-左轉永華路一段
+-右轉夏林路
+-五妃街口迴轉
+○下林玉聖宮
+-右轉大德街117巷
+○下林建安宮
+-廟邊南寧街
+-左轉國華街一段
+-左轉永華路一段
+-右轉大德街
+○南廠廣州宮
+-右轉西門路一段703巷
+#2
+-過西門路一段
+-接和意路
+-左轉永福路一段
+-右轉府前路一段
+-左轉忠義路二段
+-左轉友愛街
+○八吉境保和宮朝興宮
+○八吉境關帝廳
+-友愛街直行
+-右轉西門路二段
+○水流城隍廟
+-過中正路
+○四安境沙陶宮
+○六興境保西宮
+-出民生路一段181巷
+-左轉民生路一段
+-右轉西門路二段
+-右轉西門路二段300巷
+○開基武廟
+◎祀典大天后宮
+-右轉民族路二段
+◎尊王堂行臺
+-右轉永福路二段
+◎玉泉文衡殿行臺
+○祀典武廟
+-左轉民權路二段
+○大上帝北極殿
+-民權路二段直行
+-廟前迴轉入
+○八協境東嶽殿
+-右轉城隍街
+○臺灣府城隍廟
+-左轉青年路
+-右轉民權路一段
+-右轉中山路
+-民族路口迴轉
+-右轉中山路79巷
+◎七娘境開隆宮
+-右轉民族路二段173巷
+-左轉民族路二段
+-左轉忠義路二段158巷
+○小南天福德祠
+-入忠義路二段147巷
+◎開基萬福庵
+-左轉民族路二段
+-右轉石精臼點心城
+○米街廣安宮
+-右轉新美街
+○米街忠澤堂
+-過成功路
+#3
+○開基天后祖廟
+-右轉西門路三段24巷
+◎首邑縣城隍廟
+-右轉西門路三段
+○三山國王廟
+-右轉北華街
+○大銃街元和宮
+-右轉長北街
+-左轉成功路220巷
+-左轉裕民街
+◎三老爺宮
+-由廟邊
+○龍君殿
+-右轉北華街直行
+◎白龍庵五靈堂
+○北華街玉尊堂
+-左轉公園南路130巷
+-左轉公園南路
+-右轉忠義路三段新路
+-右轉公園南路152巷
+◎大銃街糖安宮
+-左轉公園南路
+-右轉福德街
+-左轉崇安街
+◎鎮轅境頂土地公廟
+-廟邊出崇安街，右轉公園路
+○陰陽公廟
+-右轉成功路
+○祀典興濟宮
+-右轉佑民街
+◎開基玉皇宮
+*恭送廣信府張府天師聖駕回鑾，安座迪吉
+-左轉成功路68巷
+-左轉北忠街
+-左轉忠義路三段
+◎五公寺濟世宮行臺
+*本廟參香
+*恭送各友境列位尊神辭轎`;
+// 每站 [沿路線公尺, 緯, 經, 是否約略]；line 為差分座標，單位 1e-5 度，原點 22.9,120.1。圖資 © OpenStreetMap contributors
+const Z={"pts":[[0,9951,10514,0],[135,9847,10496,0],[1079,10167,9646,0],[1424,10346,9386,0],[1521,10431,9371,0],[1577,10423,9319,1],[1632,10390,9279,1],[1688,10355,9240,0],[1754,10314,9287,0],[1861,10345,9385,0],[2186,10143,9608,0],[2240,10098,9588,0],[2304,10130,9510,0],[2593,10034,9461,0],[2740,10072,9439,0],[2886,10005,9552,0],[3000,9912,9519,0],[3091,9882,9548,0],[3124,9849,9541,1],[3201,9820,9489,0],[3337,9771,9610,0],[3337,9771,9610,0],[3426,9693,9597,0],[3656,9499,9505,1],[3658,9498,9505,0],[3887,9301,9455,0],[4140,9353,9214,0],[4254,9381,9112,0],[4380,9482,9095,1],[4505,9519,8989,0],[4806,9285,8873,0],[4868,9233,8865,0],[5078,9177,9054,0],[5202,9169,9180,0],[5470,8934,9132,0],[5643,8905,9303,0],[5643,8899,9292,0],[5757,8800,9274,0],[5994,8749,9495,0],[6530,8271,9514,0],[6678,8400,9527,0],[6685,8394,9511,0],[6908,8514,9589,0],[6984,8511,9642,0],[6984,8511,9642,0],[7242,8742,9635,0],[7300,8748,9581,0],[7323,8766,9586,0],[7428,8860,9578,0],[7608,8849,9753,0],[7608,8849,9753,0],[7893,8833,10027,0],[8074,8992,10041,0],[8270,8956,10226,0],[8420,9085,10253,0],[8500,9126,10191,0],[8569,9143,10121,0],[8864,9177,9835,0],[8864,9177,9835,0],[8905,9206,9858,0],[8985,9275,9875,0],[9079,9310,9929,0],[9258,9345,9977,0],[9265,9353,9974,0],[9347,9417,10009,0],[9442,9446,9925,0],[9714,9680,9994,0],[9806,9626,10101,0],[9943,9654,10174,0],[10100,9731,10111,0],[10176,9708,10181,1],[10251,9683,10248,0],[10274,9664,10241,1],[10296,9657,10210,0],[10428,9540,10183,0],[10745,9428,10466,0],[10984,9354,10682,0],[11420,9047,10939,0],[11420,9047,10939,0],[11483,9078,10882,0],[11612,9215,10912,0],[11612,9192,10906,0],[11752,9212,10771,0],[11945,9362,10675,0],[12163,9477,10848,0],[12314,9398,10728,0],[12361,9433,10701,0],[12424,9444,10634,0],[12534,9532,10679,0],[12690,9582,10538,0],[12696,9575,10534,0],[12880,9573,10389,0],[12977,9618,10305,0],[13072,9669,10293,0],[13120,9685,10249,0],[13302,9739,10170,0],[13450,9830,10156,0],[13450,9830,10144,0],[13588,9941,10213,0],[13642,9957,10270,0],[13786,10014,10251,0],[13884,10002,10339,0],[14064,10021,10171,0],[14241,10132,10294,0],[14271,10174,10286,0],[14371,10125,10371,0],[14419,10119,10417,0],[14617,9949,10359,0],[14715,9943,10449,0],[14815,10026,10507,0],[14815,10016,10491,0],[14914,10096,10495,0],[14914,10090,10480,0],[15060,10068,10634,0],[15083,10102,10644,0],[15176,10137,10727,0],[15293,10174,10628,0],[15293,10174,10628,0],[15330,10205,10638,0],[15343,10204,10656,0],[15395,10161,10673,0],[15461,10142,10733,0],[15558,10062,10705,0],[15608,10087,10743,0],[15756,10103,10879,0],[15842,10045,10817,0],[16128,9808,10706,0],[16214,9847,10629,0],[16297,9838,10545,0],[16495,9998,10701,0],[16495,9976,10663,0],[16560,9953,10718,0],[16621,10004,10737,0],[16799,10055,10572,0],[16863,10000,10551,1],[16927,9951,10514,0],[16927,9946,10530,0]],"line":[9953,10513,-3,5,-4,12,-53,-22,-38,-12,-9,0,7,-20,6,-21,12,-34,4,-15,13,-35,34,-104,25,-70,14,-35,7,-22,5,-11,10,-33,8,-21,4,-15,8,-21,4,-15,3,-7,23,-71,8,-21,4,-15,9,-23,0,-3,8,-21,9,-29,13,-35,9,-29,51,-137,23,-63,5,-8,29,-31,17,-15,8,-9,25,-23,29,-29,60,-56,5,-13,5,-3,15,-6,30,-4,37,-2,-5,-8,-2,-14,-2,-33,-25,-27,-4,-6,-39,-43,-41,47,1,5,15,42,13,34,2,18,-12,7,-42,40,-20,21,-73,69,-15,13,-19,19,-7,15,-14,38,-45,-19,21,-58,-12,-9,-11,-10,-18,-13,-5,-5,-16,-11,12,-20,4,-11,-3,-8,3,-10,-43,-7,-12,0,-13,7,-15,12,11,10,18,13,5,5,-5,-5,-18,-13,-11,-10,15,-12,13,-7,12,0,43,7,-3,10,3,8,-4,11,-20,33,-9,12,-17,31,-4,6,-9,9,-14,-5,-13,-6,-39,-14,-5,-3,-26,-11,-21,62,-12,-10,-5,-3,-25,-18,-3,-10,2,-15,-8,-11,-9,-6,-4,-4,-10,-2,-4,-6,4,6,2,7,-11,30,-4,6,-29,71,-35,-13,-6,-3,-35,-12,-213,-84,-7,-1,-31,-8,-13,-2,-6,-2,-69,-13,-5,-2,-17,-3,-39,-10,9,-38,7,-37,7,-29,5,-27,2,-6,5,-29,4,-14,12,-60,6,-11,20,-97,21,6,6,-2,43,11,10,-10,6,-4,40,-36,20,-86,-124,-36,-18,-4,-13,-4,-7,-1,-13,-4,-16,-3,-17,-12,-20,-32,-6,-20,-55,-13,-6,38,-5,22,-2,14,-2,6,-3,20,-2,6,-6,29,-2,15,-11,50,-2,15,-13,64,-2,6,-6,34,-46,-7,-26,-8,-7,-1,-13,-4,-38,-7,-6,-2,-20,-3,-81,-20,-7,30,-26,135,-101,-23,-35,173,-6,28,-7,24,-77,1,-7,1,-32,0,-7,1,-34,0,-6,1,-65,1,-41,5,-48,1,-28,2,-19,0,-5,1,-56,1,-5,1,-13,0,-42,3,42,-3,13,0,5,-1,23,0,6,-1,27,0,5,-1,12,0,-7,0,0,9,-6,3,-4,0,1,7,0,36,1,7,48,-1,33,-4,36,7,12,3,6,3,8,3,-8,31,-2,6,-6,12,-4,12,71,-1,6,-1,41,0,6,-1,46,0,7,-1,56,-1,2,-49,1,-7,7,0,13,-2,21,-1,14,-2,60,-1,-2,31,0,16,-2,22,-1,41,-2,22,0,14,-2,29,-4,8,-1,29,-2,20,-1,29,-1,5,0,15,-7,97,0,14,-5,60,24,2,12,0,5,1,41,0,4,1,58,4,19,3,-40,186,10,6,7,2,114,25,16,-76,1,-8,4,-14,4,-23,5,-21,10,-46,0,-5,4,-16,1,-8,7,-29,7,-38,19,-87,7,-37,4,-15,34,12,13,5,14,4,20,8,22,7,-10,48,7,1,33,9,-21,-6,-19,-4,-4,21,19,8,25,5,22,9,23,12,-4,6,4,-6,29,20,16,9,20,9,14,-46,3,-7,4,-15,3,-7,3,-12,13,4,19,4,34,9,7,1,20,6,28,6,13,4,7,1,12,4,22,5,6,3,13,4,6,3,13,4,25,10,-4,6,-34,74,20,15,15,7,-20,44,-2,-1,-15,35,15,-35,2,1,20,-44,8,3,1,-4,6,1,19,7,19,9,-12,39,-3,7,-20,62,-3,6,-8,24,-5,-1,-33,-13,-27,-10,-4,-6,-14,-16,-33,-12,-6,-3,-12,-4,-10,-2,-8,23,-4,15,-8,21,-11,36,-3,7,-4,15,-15,43,-9,31,-3,7,-26,89,-1,6,-11,35,-11,41,-5,11,-15,42,-25,48,-17,21,-9,9,-7,3,-23,16,-6,3,-30,20,-6,3,-47,31,-36,21,-26,19,-24,16,-17,13,-11,7,-13,15,-5,4,-28,30,-8,11,-7,12,-20,26,20,-26,7,-12,8,-11,28,5,33,8,14,2,6,2,34,7,0,-6,5,-38,3,-15,11,-75,37,-22,36,-24,6,-3,30,-20,6,-3,23,-16,7,-3,6,-6,52,78,5,6,53,83,5,6,-5,-6,-16,-26,-58,-88,14,-19,4,-4,7,-14,2,-5,2,-10,5,-11,12,-32,12,8,12,7,7,3,12,7,5,4,18,10,9,2,14,5,10,-27,4,-14,3,-6,8,-26,3,-6,6,-20,5,-12,10,-31,-5,-2,-11,-3,-7,-24,3,-15,4,-14,29,-80,-5,-3,-17,-7,2,-6,12,-24,5,-12,13,-45,8,-28,33,10,3,-1,14,5,6,5,16,-45,12,-7,2,0,7,-27,2,-1,1,-4,32,12,3,-13,6,-36,2,-7,0,-3,-7,-4,7,4,-2,10,2,-10,-7,-4,5,-19,6,-18,6,2,67,32,52,26,20,9,6,4,20,9,4,3,11,5,-17,49,17,-49,18,10,17,7,1,5,13,6,18,10,5,1,-2,12,-9,31,3,3,2,4,2,0,-9,26,-2,1,8,6,-8,-6,2,-1,9,-26,-2,0,-2,-4,-3,-3,9,-31,2,-12,0,-21,2,-31,2,-7,3,-21,131,100,22,16,-11,32,-12,23,-4,6,-11,27,-12,28,-1,6,-4,9,-7,-2,-6,-3,-21,-6,-7,-3,-47,-15,-6,-3,-45,-14,-6,-3,-20,-6,-6,-3,-1,8,1,7,5,10,3,3,-7,21,-6,42,13,10,12,13,5,3,8,8,11,6,5,4,11,4,8,-7,4,-14,7,2,7,6,10,-5,11,2,6,-3,16,-5,13,6,-3,10,2,12,2,6,-1,7,6,59,1,20,2,12,4,14,6,22,22,72,6,13,4,-15,25,-86,7,2,19,6,13,3,-1,5,-4,7,-7,10,-15,10,-17,3,-17,61,-9,0,-47,-19,-7,-2,-13,-6,-7,-2,15,22,-5,13,2,7,5,19,0,16,3,6,18,53,11,12,-2,6,-4,22,-18,-10,-12,-8,-7,-3,-12,-7,-19,-12,-29,-16,-5,-4,-12,-6,-3,-3,-17,-9,-12,-8,-7,-3,-12,-8,-19,-10,-10,-7,-5,-2,-29,-18,-12,-6,-56,-33,8,-38,6,-38,2,-6,13,-80,20,15,18,11,44,32,5,5,22,14,8,7,8,9,12,19,2,5,1,9,-11,23,-14,24,20,8,13,4,19,8,16,-49,13,-48,7,-20,13,-45,2,-4,-77,-29,-13,-6,-19,-7],"tot":16927};
+let sec=1;const A=[];for(const l of S.split('\n')){if(l[0]=='#'){sec=+l[1];continue}A.push({k:l[0],n:l.slice(1),s:sec})}
+A.forEach((a,i)=>{const p=Z.pts[i];a.m=p[0];a.p=[22.9+p[1]/1e5,120.1+p[2]/1e5];a.x=p[3]});
+const B=[];A.forEach((a,i)=>{if(a.k!='-'&&a.k!='*'||a.n=='本廟參香'){a.t=B.length+1;B.push(i)}});
+const X=O.map(o=>o[2]?A.findIndex(a=>a.n==o[2]):-1);
+const K='zlj-1';let D={p:0,c:0,d:{}},f='all';try{D={...D,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{}};
+const hm=t=>new Date(t).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false});
+const norm=s=>s.toLowerCase().replace(/[臺]/g,'台').replace(/\s/g,'');
+const kind=a=>a.k=='-'?'路段':a.k=='*'?'儀式':a.k+' 宮廟';
+function order(){const p=D.p,o=O[p-1];
+$('oh').textContent=o?'正在通過：'+o[0]:'尚未有隊伍通過';$('on').textContent=o?o[1]:'等待'+O[0][1];
+$('os').textContent=!o?'按「下一隊」開始記錄。':p==O.length?'這是最後一隊。':`下一隊：${O[p][0]} ${O[p][1]}，後面還有${O.length-p}隊`;
+$('ob').disabled=!p;$('of').disabled=p==O.length;$('oz').disabled=!p;
+$('L').innerHTML=O.map((o,i)=>`<li class="${i<p-1?'x':i==p-1?'c':''}"><span class="n k">${o[0]}</span><div><b class="k">${o[1]}</b>${X[i]<0?'<span class="m">天師聖駕</span>':`<button class="lk" data-g="${X[i]}">看地圖第${A[X[i]].t}站 ${X[i]?A[X[i]].n:'啟行點'}</button>`}</div><button data-p="${i+1}" aria-label="標記${o[1]}通過">${i<p-1?'已通過':i==p-1?'通過中':'通過'}</button></li>`).join('')}
+function list(){const q=norm($('q').value);let s=0,h='',n=0;A.forEach((a,i)=>{if(f!='all'&&!(f=='t'?'◎○'.includes(a.k):a.k==f))return;if(q&&!norm(a.n).includes(q)&&q!=String(a.t))return;n++;
+if(a.s!=s){s=a.s;h+=`<li class="sec">路關第${'一二三'[s-1]}列</li>`}const t=D.d[i];
+h+=`<li id="s${i}" class="${i==D.c?'c ':''}${a.t?'T':''}"><button class="ck" data-d="${i}" aria-pressed="${!!t}" aria-label="${E(a.n)}已到達">✓</button><div>${a.t?`<span class="st s${a.s}">${a.t}</span>`:''}<b>${a.k=='◎'||a.k=='○'?a.k:''}${E(a.n)}</b><br><span class="m">${kind(a).slice(-2)}，${a.m?'距啟行約'+km(a.m):'啟行點'}${a.x?'，約略位置':''}${t?'，'+hm(t)+' 到達':''}</span></div><button data-c="${i}" aria-label="在地圖上看${E(a.n)}">看地圖</button></li>`});
+$('R').innerHTML=n?h:'<li class="sec">找不到符合的站名，請換個關鍵字。</li>'}
+const km=m=>m<1000?m+'公尺':(m/1000).toFixed(1)+'公里';
+const bi=()=>{let j=0;B.forEach((x,i)=>{if(x<=D.c)j=i});return j};
+function route(){const a=A[D.c],j=bi(),s=B[j],e=B[j+1],n=B.filter(i=>D.d[i]).length;
+$('pg').textContent=`共${B.length}站，全程約${km(Z.tot)}，已到達${n}站`;
+$('ch').textContent=`第${j+1}站${a.t?'':'之後，路段'}${a.x?'，約略位置':''}`;$('cn').textContent=a.n+(D.c?'':' 06:40 啟行');
+$('cq').textContent=e?`到第${j+2}站 ${A[e].n}${A[e].x||A[s].x?'':'，約'+km(A[e].m-A[s].m)}：`:'已回到本廟，恭送各友境列位尊神辭轎。';
+$('sg').innerHTML=e?[...A.slice(s+1,e).map(b=>b.n),'抵達 '+A[e].n].map(t=>`<li>${E(t)}</li>`).join(''):'';
+$('rb').disabled=!j;$('rf').disabled=!e;$('rd').textContent=D.d[D.c]?'取消到達':'已到達';list();mark()}
+// 地圖
+let map,H,me,run=0,fit=null;const MK=[],PT=[];{let x=0,y=0,d=0;for(let i=0;i<Z.line.length;i+=2){const u=Z.line[i],v=Z.line[i+1];if(i)d+=Math.hypot(u*1.107,v*1.025);x+=u;y+=v;PT.push([22.9+x/1e5,120.1+y/1e5,d])}const k=Z.tot/d;PT.forEach(p=>p[2]*=k)}
+const at=m=>{let i=PT.findIndex(p=>p[2]>=m);if(i<1)return i?PT.at(-1).slice(0,2):PT[0].slice(0,2);const a=PT[i-1],b=PT[i],u=(m-a[2])/(b[2]-a[2]||1);return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]};
+const cut=(a,b)=>[at(a),...PT.filter(p=>p[2]>a&&p[2]<b).map(p=>[p[0],p[1]]),at(b)];
+const ic=(c,t,w)=>L.divIcon({className:'',html:`<div class="${c}">${t}</div>`,iconSize:[w,w]});
+function mark(){if(!map)return;const j=bi(),s=B[j],e=B[j+1];H.setLatLngs(e?cut(A[s].m,A[e].m):[]);MK.forEach((m,i)=>{const el=m.getElement()?.firstChild;el?.classList.toggle('on',i==j);m.setZIndexOffset(i==j?2000:A[B[i]].k=='◎'?300:0)});if(!run)me.setLatLng(at(A[D.c].m))}
+const focus=()=>{if(!map)return;const j=bi(),s=B[j],e=B[j+1],p=[A[D.c].p,...(e?cut(A[s].m,A[e].m):[]),...(e?[A[e].p]:[])];fit=()=>(map.invalidateSize({animate:false}),map).fitBounds(L.latLngBounds(p).pad(.25),{maxZoom:17});fit()};
+const all=()=>{fit=()=>(map.invalidateSize({animate:false}),map).fitBounds(L.latLngBounds(PT.map(p=>[p[0],p[1]])).pad(.03));fit()};
+function initMap(){if(map||!self.L||$('v-map').hidden)return;$('map').innerHTML='';map=L.map('map',{zoomSnap:.25,minZoom:12,maxZoom:19,maxBounds:[[22.955,120.16],[23.03,120.24]],renderer:L.svg({padding:.4})});map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>');
+all();
+for(const[n,l]of[['road',210],['rt',410]]){map.createPane(n).style.zIndex=l}
+const rr=L.svg({pane:'road',padding:.4}),rs=L.svg({pane:'rt',padding:.4});
+const lim=[1,2,3].map(s=>A.find(a=>a.s==s).m).concat(Z.tot);L.polyline(cut(0,Z.tot),{className:'w',weight:9,renderer:rs,interactive:false}).addTo(map);
+[1,2,3].forEach(s=>L.polyline(cut(lim[s-1],lim[s]),{className:'r'+s,weight:5,renderer:rs,interactive:false}).addTo(map));
+H=L.polyline([],{className:'h',weight:9,opacity:.85,renderer:rs,interactive:false}).addTo(map);
+const ar=L.layerGroup();for(let m=60;m<Z.tot;m+=130){const a=at(m-6),b=at(m+6),g=Math.atan2((b[1]-a[1])*1.025,(b[0]-a[0])*1.107)*57.3;L.marker(at(m),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:`<div class="ar" style="transform:rotate(${g}deg)"></div>`,iconSize:[10,9]})}).addTo(ar)}
+B.forEach((i,j)=>{const a=A[i];const m=L.marker(a.p,{title:a.n,icon:ic(`st s${a.s}${a.k=='◎'||a.k=='*'?' d':''}${a.x?' x':''}`,a.t,26)}).bindTooltip(`${a.t} ${a.n}${a.x?'（約略位置）':''}`,{direction:'top',offset:[0,-14]}).on('click',()=>{stop();go(i)}).addTo(map);MK.push(m)});
+me=L.marker(at(0),{interactive:false,keyboard:false,zIndexOffset:3000,icon:ic('me','',20)}).addTo(map);
+const nmL=L.layerGroup().addTo(map);let NM=[];
+const names=()=>{const z=map.getZoom();z>=15?ar.addTo(map):ar.remove();nmL.clearLayers();if(z<15)return;const bd=map.getBounds(),used=[],seen={};for(const[n,p,c,l]of NM){if(z<16&&c<1||z<17&&/巷|弄/.test(n)||z<16.5&&c<1&&l<150||!bd.contains(p))continue;const q=map.latLngToContainerPoint(p),w=n.length*7+6;if((seen[n]||0)>1||used.some(u=>Math.abs(u[0]-q.x)<u[2]+w&&Math.abs(u[1]-q.y)<20))continue;seen[n]=(seen[n]||0)+1;used.push([q.x,q.y,w]);L.marker(p,{interactive:false,keyboard:false,zIndexOffset:-1000,icon:L.divIcon({className:'',html:`<div class="nm">${E(n)}</div>`,iconSize:[0,0]})}).addTo(nmL)}};
+map.on('moveend',names);
+fetch('roads.json').then(r=>r.json()).then(R=>{const g=[[],[],[],[]];for(const[c,n,f]of R){let x=0,y=0,l=0;const p=[];for(let i=0;i<f.length;i+=2){x+=f[i];y+=f[i+1];if(i)l+=Math.hypot(f[i],f[i+1]);p.push([22.9+x/1e5,120.1+y/1e5])}g[c].push(p);if(n){const k=p.length>>1;NM.push([n,p.length==2?[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]:p[k],c,l])}}
+NM.sort((a,b)=>b[2]-a[2]||b[3]-a[3]);const W=[2.5,6,8,9];const o={renderer:rr,interactive:false};g.forEach((p,c)=>L.polyline(p,{...o,className:'c',weight:W[c]+2}).addTo(map));g.forEach((p,c)=>L.polyline(p,{...o,className:c>1?'b':'f',weight:W[c]}).addTo(map));names()}).catch(()=>{$('pg').textContent+='。底圖道路載入失敗，請重新整理。'});
+new ResizeObserver(()=>{$('map').clientWidth&&map.invalidateSize({pan:false})}).observe($('map'));mark()}
+const stop=()=>{run=0;$('pl').textContent='播放路線'};
+const play=()=>{if(run){stop();mark();return}if(!map)return;let j=bi();if(j>=B.length-1){go(0);j=0}const id=run=Date.now();$('pl').textContent='暫停';const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;let m=A[B[j]].m,t0=performance.now();if(map.getZoom()<15.5)map.setView(at(m),16,{animate:false});
+const f=t=>{if(run!=id)return;const dt=Math.min(100,t-t0);t0=t;m+=slow?0:dt*.09;const e=B[bi()+1];if(slow||m>=A[e].m){m=A[e].m;D.c=e;save();route();if(!B[bi()+1]){stop();mark();return}}
+const p=at(m);me.setLatLng(p);if(!map.getBounds().pad(-.25).contains(p))map.panTo(p,{animate:!slow});slow?setTimeout(()=>f(performance.now()),1800):requestAnimationFrame(f)};requestAnimationFrame(f)};
+const go=(i,z)=>{D.c=Math.max(0,Math.min(A.length-1,i));save();route();z&&focus()},pass=i=>{D.p=Math.max(0,Math.min(O.length,i));save();order()};
+const V=['map','order','notes'];function view(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'map';document.body.dataset.v=v;V.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));initMap();if(v!='map'&&run){stop();mark()}}
+const top2=()=>document.querySelector('main').scrollIntoView();
+addEventListener('hashchange',()=>{view();top2()});
+$('ob').onclick=()=>pass(D.p-1);$('of').onclick=()=>pass(D.p+1);$('rb').onclick=()=>{stop();go(B[bi()-1],1)};$('rf').onclick=()=>{stop();go(B[bi()+1],1)};$('pl').onclick=play;$('al').onclick=()=>{stop();mark();all()};
+$('rd').onclick=()=>{if(D.d[D.c]){delete D.d[D.c];go(D.c)}else{D.d[D.c]=Date.now();go(D.c)}};
+const twice=(b,txt,fn)=>{let t=0,o=b.textContent;const back=()=>{clearTimeout(t);t=0;b.textContent=o};b.onclick=()=>{if(t){back();fn()}else{b.textContent=txt;t=setTimeout(back,4000)}}};
+twice($('oz'),'再按一次重設',()=>pass(0));twice($('rz'),'再按一次確認清除',()=>{D.d={};go(0)});
+$('L').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)pass(+b.dataset.p);else{stop();location.hash='map';view();go(+b.dataset.g,1);top2()}};
+$('R').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.d){const i=b.dataset.d;D.d[i]?delete D.d[i]:D.d[i]=Date.now();save();route()}else{stop();go(+b.dataset.c,1);$('mg').scrollIntoView({block:'start'})}};
+function filt(){$('F').innerHTML=[['all','全部'],['t','所有宮廟'],['◎','◎ 宮廟'],['-','路段'],['*','儀式'],['go','跳到目前站']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==f}">${t}</button>`).join('')}
+$('F').onclick=e=>{const k=e.target.dataset.f;if(!k)return;if(k=='go'){f='all';$('q').value=''}else f=k;filt();list();if(k=='go')$('s'+D.c).scrollIntoView({block:'center'})};
+$('q').oninput=()=>{list();window.claude?.hot?.snapshot?.(()=>({q:$('q').value,f}))};
+const t0=new Date();t0.setHours(0,0,0,0);const dd=Math.round((new Date(2026,11,26)-t0)/864e5);$('cd').textContent=dd>0?`距離啟行還有${dd}天`:dd==0?'今日啟行':'活動已結束';
+const start=d=>{if(d?.q)$('q').value=d.q;if(d?.f)f=d.f;filt();order();route();view()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>
