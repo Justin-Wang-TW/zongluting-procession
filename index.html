@@ -14,7 +14,6 @@ main>section,.in{max-width:860px;margin:auto;padding:24px 16px}[hidden]{display:
 button,.a{font-family:inherit;font-size:16px;font-weight:500;line-height:1.3;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .r{background:var(--red);border-color:var(--red);color:#fff}.g{background:var(--jade);border-color:var(--jade);color:#fff}
-.now{background:var(--blue);color:#fff;border-radius:12px;padding:20px;margin:18px 0}.now .k{font-size:clamp(28px,7vw,40px);margin:4px 0 8px}.now p{color:#e6ecff}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.row>*{flex:1 1 84px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -32,17 +31,16 @@ header svg{display:block;width:100%;height:auto;max-height:230px;margin-top:6px}
 <path d="M0 158q110-60 220-22t220-18 220 14 200-20v108H0z" fill="#8d0f16"/><use href="#f" x="40" y="50"/><use href="#f" x="118" y="38"/><use href="#f" x="196" y="50"/><use href="#p" x="280" y="34"/><use href="#f" x="622" y="50"/><use href="#f" x="700" y="38"/><use href="#f" x="778" y="50"/><path d="M0 196h860v24H0z" fill="#5a0a0e"/></svg></div></header>
 <main>
 <style>
-#L{list-style:none;margin:0;padding:0}#L li{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}
+#L{list-style:none;margin:0;padding:0}#L li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}
 #L .n{background:var(--red);color:var(--gold);text-align:center;border-radius:6px;padding:8px 2px;font-size:18px}#L b{font-size:19px;line-height:1.3;display:block}
-#L li.x{opacity:.62}#L li.x .n{background:#75605d;color:#fff}#L li.c{background:var(--soft);opacity:1}#L li.c .n{background:var(--blue);color:#fff}
-.lk{border:0;background:none;padding:0;min-height:32px;color:var(--bluet);font-size:14px;text-decoration:underline;text-align:left}
+
 </style>
-<section id="v-order" hidden><h2>隊伍次序</h2><p class="m">恭送天師回鑾神輿順序，由前到後共17個序位。看到哪一隊就按「通過」。</p>
-<div class="now" aria-live="polite"><p id="oh"></p><div class="k" id="on"></div><p id="os"></p><div class="row"><button id="ob">上一隊</button><button id="of">下一隊</button><button id="oz">重設</button></div></div>
+<section id="v-order" hidden><h2>隊伍次序</h2><p class="m">恭送天師回鑾神輿順序，由前到後共17個序位。</p>
 <ol id="L"></ol><p class="m" style="margin-top:14px">番號依原路關表：第三番之後為第五番，第十三番之後為第十五番，表上沒有第四、第十四番。</p></section>
 <style>
 main>#v-map{max-width:1240px;padding-top:14px}
-#map{display:block;width:100%;height:68vh;min-height:380px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+#mw{height:68vh;min-height:380px;border:1px solid var(--line);border-radius:12px;background:var(--soft);overflow:hidden}
+#map{display:block;width:100%;height:calc(100% + 70px);margin-top:-70px;border:0}
 .lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:8px 0 10px}.lg i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .st{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-size:13px;font-weight:700;margin-right:8px;background:var(--s)}.s1{--s:#b0141c}.s2{--s:#1740a8}.s3{--s:#0d7a5a}
 #q{width:100%;font-size:16px;font-family:inherit;min-height:48px;border:1px solid var(--mut);border-radius:8px;padding:8px 14px;background:var(--bg);color:var(--ink);margin:6px 0 0}
@@ -52,8 +50,8 @@ main>#v-map{max-width:1240px;padding-top:14px}
 </style>
 <section id="v-map"><h2>路線地圖</h2><p class="m" id="pg" style="margin-top:4px"></p>
 <div class="lg"><span><i style="background:#b0141c"></i>路關第一列</span><span><i style="background:#1740a8"></i>第二列</span><span><i style="background:#0d7a5a"></i>第三列</span></div>
-<iframe id="map" title="遶境路線 Google 地圖" src="https://www.google.com/maps/d/embed?mid=1aUTYUJwNeVJX4k-rGLPe9kWvRN3oLDs&amp;ll=22.9935,120.199&amp;z=14" allowfullscreen></iframe>
-<div class="row"><button id="al">看全程</button><a class="a r" href="https://www.google.com/maps/d/viewer?mid=1aUTYUJwNeVJX4k-rGLPe9kWvRN3oLDs" target="_blank" rel="noopener">用 Google 地圖開啟</a></div>
+<div id="mw"><iframe id="map" title="遶境路線 Google 地圖" src="https://www.google.com/maps/d/embed?mid=1aUTYUJwNeVJX4k-rGLPe9kWvRN3oLDs&amp;ll=22.9935,120.199&amp;z=14"></iframe></div>
+<div class="row"><button id="al">看全程</button></div>
 <h2 style="margin-top:28px">完整路關</h2><p class="m" style="margin-top:6px">按「看地圖」會把上方地圖移到該站並放大。◎ 與 ○ 依原表標示。</p>
 <label for="q" style="display:block;margin-top:14px">搜尋站名或路名</label><input id="q" type="search" placeholder="例如：天后宮、成功路" autocomplete="off">
 <div class="row" id="F"></div><ol id="R"></ol></section>
@@ -62,7 +60,7 @@ main>#v-map{max-width:1240px;padding-top:14px}
 <dt>用餐時間</dt><dd>中午12時、下午5時半，依行走進度就地用餐。</dd>
 <dt>隊伍紀律</dt><dd>遵守政府法令，共創優質廟會。</dd><dt>環境整潔</dt><dd>保持市容整潔，請勿亂丟垃圾。</dd>
 <dt>地圖準確度</dt><dd>路線依原表逐條轉彎畫出，不是廟方公布的軌跡，道路資料來自 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--bluet)">OpenStreetMap contributors</a>，底圖為 Google 地圖。石精臼點心城、沙陶宮旁巷弄以直線銜接；大德街117巷依建安宮牌樓入口判斷。聖海宮、文和宮、神佛壇、南廠保玉宮與四處行臺查不到確切門牌，標在所屬路段的約略位置。交通管制與路線變動請以現場指揮為準。</dd>
-<dt>紀錄保存</dt><dd>隊伍通過的標記只存在這台裝置的瀏覽器，不會同步給其他人。原表只公布啟行時間，沒有各站預定時間。</dd></dl></section>
+<dt>時間</dt><dd>原表只公布啟行時間，沒有各站預定時間。</dd></dl></section>
 </main>
 <style>nav{position:fixed;inset:auto 0 0;background:var(--red);display:flex;justify-content:center;padding:8px 8px 10px;gap:6px;z-index:5}nav a{flex:1 1 0;max-width:220px;min-height:50px;display:grid;place-items:center;color:#fff;text-decoration:none;border-radius:8px;font-weight:500}nav a[aria-current]{background:#fff;color:#b0141c;font-weight:700}nav a:focus-visible{outline-color:var(--gold)}</style>
 <nav aria-label="主選單"><a href="#map">路線地圖</a><a href="#order">隊伍次序</a><a href="#notes">注意事項</a></nav>
@@ -233,30 +231,21 @@ let sec=1;const A=[];for(const l of S.split('\n')){if(l[0]=='#'){sec=+l[1];conti
 A.forEach((a,i)=>{const p=Z.pts[i];a.m=p[0];a.p=[22.9+p[1]/1e5,120.1+p[2]/1e5];a.x=p[3]});
 const B=[];A.forEach((a,i)=>{if(a.k!='-'&&a.k!='*'||a.n=='本廟參香'){a.t=B.length+1;B.push(i)}});
 const X=O.map(o=>o[2]?A.findIndex(a=>a.n==o[2]):-1);
-const K='zlj-1';let D={p:0},f='t',cur=-1;try{D={...D,...JSON.parse(localStorage.getItem(K)||'{}')}}catch{}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch{}};
+let f='t',cur=-1;
 const norm=s=>s.toLowerCase().replace(/[臺]/g,'台').replace(/\s/g,'');
 const kind=a=>a.k=='-'?'路段':a.k=='*'?'儀式':a.k+' 宮廟';
-function order(){const p=D.p,o=O[p-1];
-$('oh').textContent=o?'正在通過：'+o[0]:'尚未有隊伍通過';$('on').textContent=o?o[1]:'等待'+O[0][1];
-$('os').textContent=!o?'按「下一隊」開始記錄。':p==O.length?'這是最後一隊。':`下一隊：${O[p][0]} ${O[p][1]}，後面還有${O.length-p}隊`;
-$('ob').disabled=!p;$('of').disabled=p==O.length;$('oz').disabled=!p;
-$('L').innerHTML=O.map((o,i)=>`<li class="${i<p-1?'x':i==p-1?'c':''}"><span class="n k">${o[0]}</span><div><b class="k">${o[1]}</b>${X[i]<0?'<span class="m">天師聖駕</span>':`<span class="m">路線第${A[X[i]].t}站${X[i]?'':'，啟行點'}</span>`}</div><button data-p="${i+1}" aria-label="標記${o[1]}通過">${i<p-1?'已通過':i==p-1?'通過中':'通過'}</button></li>`).join('')}
+function order(){$('L').innerHTML=O.map((o,i)=>`<li><span class="n k">${o[0]}</span><div><b class="k">${o[1]}</b>${X[i]<0?'<span class="m">天師聖駕</span>':`<span class="m">路線第${A[X[i]].t}站${X[i]?'':'，啟行點'}</span>`}</div></li>`).join('')}
 function list(){const q=norm($('q').value);let s=0,h='',n=0;A.forEach((a,i)=>{if(f!='all'&&!(f=='t'?a.t:a.k==f))return;if(q&&!norm(a.n).includes(q)&&q!=String(a.t))return;n++;
 if(a.s!=s){s=a.s;h+=`<li class="sec">路關第${'一二三'[s-1]}列</li>`}
 h+=`<li class="${i==cur?'c ':''}${a.t?'T':''}"><div>${a.t?`<span class="st s${a.s}">${a.t}</span>`:''}<b>${a.k=='◎'||a.k=='○'?a.k:''}${E(a.n)}</b><br><span class="m">${kind(a).slice(-2)}，${a.m?'距啟行約'+km(a.m):'06:40 啟行'}${a.x?'，約略位置':''}</span></div><button data-c="${i}" aria-label="在地圖上看${E(a.n)}">看地圖</button></li>`});
 $('R').innerHTML=n?h:'<li class="sec">找不到符合的站名，請換個關鍵字。</li>'}
 const km=m=>m<1000?m+'公尺':(m/1000).toFixed(1)+'公里';
 const mv=(p,z)=>{const u=`https://www.google.com/maps/d/embed?mid=1aUTYUJwNeVJX4k-rGLPe9kWvRN3oLDs&ll=${p[0].toFixed(5)},${p[1].toFixed(5)}&z=${z}`,m=$('map');try{m.contentWindow.location.replace(u)}catch{m.src=u}};
-const pass=i=>{D.p=Math.max(0,Math.min(O.length,i));save();order()};
 const V=['map','order','notes'];function view(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'map';document.body.dataset.v=v;V.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 const top2=()=>document.querySelector('main').scrollIntoView();
 addEventListener('hashchange',()=>{view();top2()});
-$('ob').onclick=()=>pass(D.p-1);$('of').onclick=()=>pass(D.p+1);$('al').onclick=()=>{cur=-1;list();mv([22.9935,120.199],14)};
-const twice=(b,txt,fn)=>{let t=0,o=b.textContent;const back=()=>{clearTimeout(t);t=0;b.textContent=o};b.onclick=()=>{if(t){back();fn()}else{b.textContent=txt;t=setTimeout(back,4000)}}};
-twice($('oz'),'再按一次重設',()=>pass(0));
-$('L').onclick=e=>{const b=e.target.closest('button');if(!b)return;pass(+b.dataset.p)};
-$('R').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.c;list();mv(A[cur].p,18);$('map').scrollIntoView({block:'start'})};
+$('al').onclick=()=>{cur=-1;list();mv([22.9935,120.199],14)};
+$('R').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.c;list();mv(A[cur].p,18);$('mw').scrollIntoView({block:'start'})};
 function filt(){$('F').innerHTML=[['t','停留宮廟'],['◎','◎ 宮廟'],['all','含轉彎路段']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==f}">${t}</button>`).join('')}
 $('F').onclick=e=>{const k=e.target.dataset.f;if(!k)return;f=k;filt();list()};
 $('q').oninput=()=>{list();window.claude?.hot?.snapshot?.(()=>({q:$('q').value,f}))};
