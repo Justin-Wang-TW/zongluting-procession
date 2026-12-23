@@ -295,7 +295,7 @@ const B=[];A.forEach((a,i)=>{if(a.k!='-'&&a.k!='*'||a.n=='本廟參香'){a.t=B.l
 const X=O.map(o=>o[2]?A.findIndex(a=>a.n==o[2]):-1);
 let f='t',cur=-1;
 const norm=s=>s.toLowerCase().replace(/[臺]/g,'台').replace(/\s/g,'');
-const kind=a=>a.k=='-'?'路段':a.k=='*'?'儀式':a.k+' 宮廟';
+const kind=a=>a.k=='-'?'路段':a.n=='本廟參香'?'入廟':a.k=='*'?'儀式':a.k+' 宮廟';
 function order(){$('L').innerHTML=O.map((o,i)=>`<li><span class="n k">${o[0]}</span><div><b class="k">${o[1]}</b>${X[i]<0?'<span class="m">天師聖駕</span>':`<span class="m">路線第${A[X[i]].t}站${X[i]?'':'，啟行點'}</span>`}</div></li>`).join('')}
 function list(){const q=norm($('q').value);let s=0,h='',n=0;A.forEach((a,i)=>{if(f!='all'&&!(f=='t'?a.t:a.k==f))return;if(q&&!norm(a.n).includes(q)&&q!=String(a.t))return;n++;
 if(a.s!=s){s=a.s;h+=`<li class="sec">路關第${'一二三'[s-1]}列</li>`}
