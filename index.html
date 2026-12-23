@@ -106,10 +106,10 @@ main>#v-map{max-width:1240px;padding-top:14px}
 </main>
 <style>nav{position:fixed;inset:auto 0 0;background:var(--red);display:flex;justify-content:center;padding:8px 8px 10px;gap:6px;z-index:5}nav a{flex:1 1 0;max-width:220px;min-height:50px;display:grid;place-items:center;color:#fff;text-decoration:none;border-radius:8px;font-weight:500}nav a[aria-current]{background:#fff;color:#b0141c;font-weight:700}nav a:focus-visible{outline-color:var(--gold)}</style>
 <style>#bg{position:fixed;top:10px;right:10px;z-index:6;width:auto;min-height:44px;gap:6px;padding:6px 12px;border-radius:22px;background:#6d0c11e6;color:#ffd98a;border:1.5px solid #f0c46a;font-size:14px}#bg svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#bg[aria-pressed=true] .x,#bg[aria-pressed=false] .w{display:none}@media(max-width:480px){#bg{padding:6px;width:44px}#bg span{display:none}}</style>
-<button id="bg" type="button" aria-pressed="true" aria-label="背景音樂"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span></span></button>
+<button id="bg" type="button" aria-pressed="false" aria-label="背景音樂"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="w" d="M15.500 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span></span></button>
 <script>{
-const b=document.getElementById('bg'),LEN=42.660862,KEY='bgm';let on=true,ac,gain,src,buf,busy;
-try{on=localStorage.getItem(KEY)!='off'}catch(e){}
+const b=document.getElementById('bg'),LEN=42.660862,KEY='bgm';let on=false,ac,gain,src,buf,busy;
+try{on=localStorage.getItem(KEY)=='on'}catch(e){}
 const ui=()=>{b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'音樂：開':'音樂：關'};ui();
 const ramp=(v,s)=>{gain.gain.cancelScheduledValues(ac.currentTime);gain.gain.setTargetAtTime(v,ac.currentTime,s)};
 async function play(){
