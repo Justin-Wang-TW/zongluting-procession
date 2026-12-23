@@ -31,3 +31,7 @@
 - 授權人：文化部典藏網，取自[國家文化記憶庫](https://tcmb.culture.tw/zh-tw/detail?indexCode=MOCCOLLECTIONS&id=11000026236)（[原始典藏資料](https://collections.culture.tw/Object.aspx?SYSUID=11&RNO=MjAwNS4wMDQuMDAwMw==)）
 - 授權：[創用CC 姓名標示 3.0 台灣（CC BY 3.0 TW）](https://creativecommons.org/licenses/by/3.0/tw/)
 - 修改：參考造型重新繪製為向量圖，簡化線條、更改配色與比例；不代表典藏單位或授權人認可本專案
+
+## 背景音樂
+
+`bgm.mp3` 以 vidIQ 的 AI 音樂工具生成，剪輯為 42.66 秒（90 BPM、16 小節）的無縫循環；檔案頭尾各多留 0.5 秒重疊，由網頁以 Web Audio 的 loopStart／loopEnd 播放。
