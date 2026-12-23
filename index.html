@@ -21,12 +21,20 @@ button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(-
 header{background:#8a1016;color:#ffeede;overflow:hidden;color-scheme:light}
 header .in{max-width:none;padding:12px 16px;text-align:center;border-bottom:3px double #ffd98a}
 header h1{font-size:26px;color:#ffd98a}header p{margin-top:2px;font-size:14px;font-weight:500}header br,#cd{display:none}
-[data-v=order] header .in{height:clamp(400px,45vw,560px);padding:clamp(38px,4vw,54px) 16px 0;border:0;background:url(hero.webp) 50% 100%/auto 100% no-repeat}
-@media(min-width:1980px){[data-v=order] header .in{background-size:cover}}
+[data-v=order] header .in{--h:max(clamp(400px,45vw,560px),28.2vw);position:relative;height:var(--h);padding:clamp(38px,4vw,54px) 16px 0;border:0;overflow:hidden}
+.sc{display:none}[data-v=order] .sc{display:block;position:absolute;bottom:0;left:50%;width:max(100%,calc(var(--h)*3.5556));aspect-ratio:32/9;transform:translateX(-50%);pointer-events:none}
+.sc>*{position:absolute;display:block}.sc .b{inset:0;width:100%;height:100%}.sc .f{left:42.5%;top:66.111%;width:15%;height:33.889%}
+.sc i{left:50%;top:82.5%;width:19%;aspect-ratio:1;margin:-9.5% 0 0 -9.5%;border-radius:50%}
+.sc .r1,.sc .r2{-webkit-mask:radial-gradient(closest-side,#000 25%,#000a 55%,#0000);mask:radial-gradient(closest-side,#000 25%,#000a 55%,#0000)}
+.sc .r1{background:repeating-conic-gradient(#ffc02e00 0deg,#ffc93ce0 5deg,#ffc02e00 11deg 22.5deg);animation:sp 36s linear infinite}
+.sc .r2{background:repeating-conic-gradient(from 9deg,#ffe27a00 0deg,#ffe27acc 2deg,#ffe27a00 5deg 30deg);animation:sp 52s linear infinite reverse}
+.sc .gl{background:radial-gradient(closest-side,#ffd95ef2,#ffb92e99 38%,#ff9d1c40 68%,#ff9d1c00);animation:gl 3.6s ease-in-out infinite}
+@keyframes sp{to{transform:rotate(1turn)}}@keyframes gl{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}
+[data-v=order] header h1,[data-v=order] header p{position:relative}
 [data-v=order] header h1{font-size:clamp(34px,3.9vw,52px);line-height:1.16}[data-v=order] header h1 span{display:block}
 [data-v=order] header p{margin-top:6px;font-size:clamp(14px,1.4vw,17px);line-height:1.45}[data-v=order] header br,[data-v=order] #cd{display:block}
 </style>
-<header><div class="in"><h1><span>恭送天師</span><span>回鑾遶境</span></h1><p>台南下土地總祿境廟，<br>2026年12月26日（六）<br>農曆冬月十八，06:40 三炮啟行</p><p id="cd"></p></div></header>
+<header><div class="in"><div class="sc" aria-hidden="true"><img class="b" src="hero.webp" alt=""><i class="gl"></i><i class="r1"></i><i class="r2"></i><img class="f" src="hero-front.webp" alt=""></div><h1><span>恭送天師</span><span>回鑾遶境</span></h1><p>台南下土地總祿境廟，<br>2026年12月26日（六）<br>農曆冬月十八，06:40 三炮啟行</p><p id="cd"></p></div></header>
 <main>
 <style>
 #L{list-style:none;margin:0;padding:0}#L li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:12px;align-items:center;padding:12px 8px;border-bottom:1px solid var(--line)}
