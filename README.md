@@ -20,3 +20,7 @@
 路線依廟方路關表的轉彎順序，沿 OpenStreetMap 道路畫出，不是廟方公布的軌跡。聖海宮、文和宮、神佛壇、南廠保玉宮與四處行臺為約略位置。實際路線與交通管制請以現場指揮為準。
 
 路線與座標資料 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，依 ODbL 授權。底圖由 Google 地圖提供。
+
+## 主視覺
+
+`hero.webp` 為原創繪製，其中水墨山景以 [shan-shui-inf](https://github.com/LingDong-/shan-shui-inf)（MIT License，Copyright (c) 2018 Lingdong Huang）生成。
