@@ -50,8 +50,8 @@ main>#v-map{max-width:1240px;padding-top:14px}
 </style>
 <section id="v-map"><h2>路線地圖</h2><p class="m" id="pg" style="margin-top:4px"></p>
 <div class="lg"><span><i style="background:#b0141c"></i>路關第一列</span><span><i style="background:#1740a8"></i>第二列</span><span><i style="background:#0d7a5a"></i>第三列</span></div>
+<button id="al" style="width:100%;margin-bottom:10px">關閉站點說明，回到全程地圖</button>
 <div id="mw"><iframe id="map" title="遶境路線 Google 地圖" src="https://www.google.com/maps/d/embed?mid=1aUTYUJwNeVJX4k-rGLPe9kWvRN3oLDs&amp;ll=22.9935,120.199&amp;z=14"></iframe></div>
-<div class="row"><button id="al">看全程</button></div>
 <h2 style="margin-top:28px">完整路關</h2><p class="m" style="margin-top:6px">按「看地圖」會把上方地圖移到該站並放大。◎ 與 ○ 依原表標示。</p>
 <label for="q" style="display:block;margin-top:14px">搜尋站名或路名</label><input id="q" type="search" placeholder="例如：天后宮、成功路" autocomplete="off">
 <div class="row" id="F"></div><ol id="R"></ol></section>
@@ -240,7 +240,7 @@ if(a.s!=s){s=a.s;h+=`<li class="sec">路關第${'一二三'[s-1]}列</li>`}
 h+=`<li class="${i==cur?'c ':''}${a.t?'T':''}"><div>${a.t?`<span class="st s${a.s}">${a.t}</span>`:''}<b>${a.k=='◎'||a.k=='○'?a.k:''}${E(a.n)}</b><br><span class="m">${kind(a).slice(-2)}，${a.m?'距啟行約'+km(a.m):'06:40 啟行'}${a.x?'，約略位置':''}</span></div><button data-c="${i}" aria-label="在地圖上看${E(a.n)}">看地圖</button></li>`});
 $('R').innerHTML=n?h:'<li class="sec">找不到符合的站名，請換個關鍵字。</li>'}
 const km=m=>m<1000?m+'公尺':(m/1000).toFixed(1)+'公里';
-const mv=(p,z)=>{const u=`https://www.google.com/maps/d/embed?mid=1aUTYUJwNeVJX4k-rGLPe9kWvRN3oLDs&ll=${p[0].toFixed(5)},${p[1].toFixed(5)}&z=${z}`,m=$('map');try{m.contentWindow.location.replace(u)}catch{m.src=u}};
+const mv=(p,z)=>{const u=`https://www.google.com/maps/d/embed?mid=1aUTYUJwNeVJX4k-rGLPe9kWvRN3oLDs&ll=${p[0].toFixed(5)},${p[1].toFixed(5)}&z=${z}&t=${Date.now()}`,m=$('map');try{m.contentWindow.location.replace(u)}catch{m.src=u}};
 const V=['map','order','notes'];function view(){const v=V.includes(location.hash.slice(1))?location.hash.slice(1):'map';document.body.dataset.v=v;V.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 const top2=()=>document.querySelector('main').scrollIntoView();
 addEventListener('hashchange',()=>{view();top2()});
