@@ -24,3 +24,10 @@
 ## 主視覺
 
 `hero.webp` 為原創繪製，其中水墨山景以 [shan-shui-inf](https://github.com/LingDong-/shan-shui-inf)（MIT License，Copyright (c) 2018 Lingdong Huang）生成。
+
+神轎中的天師像改繪自「張天師畫像掛軸」：
+
+- 創作者不詳，清代，登錄號 2005.004.0003，國立臺灣歷史博物館典藏
+- 授權人：文化部典藏網，取自[國家文化記憶庫](https://tcmb.culture.tw/zh-tw/detail?indexCode=MOCCOLLECTIONS&id=11000026236)（[原始典藏資料](https://collections.culture.tw/Object.aspx?SYSUID=11&RNO=MjAwNS4wMDQuMDAwMw==)）
+- 授權：[創用CC 姓名標示 3.0 台灣（CC BY 3.0 TW）](https://creativecommons.org/licenses/by/3.0/tw/)
+- 修改：參考造型重新繪製為向量圖，簡化線條、更改配色與比例；不代表典藏單位或授權人認可本專案
